@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santiago Santilli · Comunicador digital que hace apps con IA</title>
+<meta name="description" content="Comunicador digital que arma apps y herramientas con IA pensando primero en quién las va a usar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --ink-2:#4a4a46;
+    --paper:#f4f1ea;
+    --card:#fbfaf6;
+    --line:#d9d4c7;
+    --green:#00c95f;      /* el verde del CV de 2022, un punto más sobrio */
+    --green-ink:#00703a;
+    --night:#1b1918;
+    --radius:14px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+
+  /* aviso de borrador: borrar antes de publicar */
+  .draft{background:#fff3c4;border-bottom:1px solid #e8d78a;font-size:.88rem;padding:10px 0}
+  .draft b{font-weight:600}
+  mark.todo{background:#fff3c4;outline:1px dashed #c9a400;border-radius:4px;padding:0 4px;color:inherit}
+
+  /* nav */
+  nav.top{position:sticky;top:0;z-index:5;background:rgba(244,241,234,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  nav.top .logo{font-family:"Bebas Neue";font-size:1.5rem;letter-spacing:.02em;text-decoration:none}
+  nav.top .logo span{color:var(--green)}
+  nav.top ul{display:flex;gap:22px;list-style:none}
+  nav.top ul a{text-decoration:none;font-size:.92rem;color:var(--ink-2)}
+  nav.top ul a:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:72px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero h1{font-family:"Bebas Neue";font-weight:400;font-size:clamp(3.4rem,8vw,6.4rem);line-height:.9;letter-spacing:.005em}
+  .hero h1 .g{color:var(--green)}
+  .hero .role{margin-top:18px;font-size:1.3rem;font-weight:500;max-width:30ch}
+  .hero .lead{margin-top:14px;color:var(--ink-2);max-width:46ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;border:1.5px solid var(--ink)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--green-ink);border-color:var(--green-ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+  .photo{position:relative}
+  .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:22% 50%;border-radius:var(--radius);display:block}
+  .photo figcaption{position:absolute;left:14px;bottom:14px;background:rgba(20,20,20,.72);color:#fff;padding:6px 10px;border-radius:8px}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;color:var(--ink-2)}
+  .status i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(0,201,95,.18)}
+
+  /* secciones */
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;gap:18px;align-items:baseline;margin-bottom:36px}
+  .sec-head .n{color:var(--green-ink)}
+  h2{font-family:"Bebas Neue";font-weight:400;font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1}
+
+  /* proyectos */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px}
+  .proj .kind{color:var(--ink-2)}
+  .proj h3{font-size:1.25rem;font-weight:600;line-height:1.25}
+  .proj p{color:var(--ink-2);font-size:.97rem}
+  .proj ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+  .proj li{font-family:"JetBrains Mono";font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--paper)}
+  .proj.feature{grid-column:span 2;background:var(--night);color:#f1efe9;border-color:var(--night)}
+  .proj.feature p,.proj.feature .kind{color:#b9b4a9}
+  .proj.feature li{background:transparent;border-color:#3d3a36;color:#d6d2c8}
+  .proj.feature .lesson{border-left:3px solid var(--green);padding-left:14px;color:#f1efe9;font-size:1.05rem}
+
+  /* cómo trabajo */
+  .principles{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+  .pr{padding:26px 26px 26px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:6px}
+  .pr:nth-child(odd){border-right:1px solid var(--line)}
+  .pr:nth-child(even){padding-left:26px}
+  .pr .n{color:var(--green-ink);padding-top:4px}
+  .pr h3{font-size:1.1rem;font-weight:600}
+  .pr p{color:var(--ink-2);font-size:.95rem}
+
+  /* trayectoria */
+  .tl{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .tl h3{margin-bottom:14px;color:var(--ink-2)}
+  .item{padding:16px 0;border-bottom:1px solid var(--line)}
+  .item .when{color:var(--ink-2)}
+  .item b{display:block;font-weight:600;font-size:1.05rem}
+  .item span{color:var(--ink-2);font-size:.95rem}
+  .item a{color:var(--green-ink)}
+
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .skills span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:.9rem}
+
+  /* fuera del laburo */
+  .life{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .life div{padding:22px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+  .life b{display:block;font-weight:600;margin-bottom:4px}
+  .life span{color:var(--ink-2);font-size:.95rem}
+
+  /* contacto */
+  .contact{background:var(--night);color:#f1efe9;border-top:none}
+  .contact h2{font-size:clamp(2.6rem,6vw,4.4rem);max-width:16ch}
+  .contact h2 .g{color:var(--green)}
+  .contact p{color:#b9b4a9;margin-top:14px;max-width:50ch}
+  .contact .btn{border-color:#f1efe9;color:#f1efe9}
+  .contact .btn.primary{background:var(--green);border-color:var(--green);color:var(--ink)}
+  .contact .btn.primary:hover{background:#f1efe9;border-color:#f1efe9}
+  footer{background:var(--night);color:#7d786f;font-size:.85rem;padding:22px 0 36px;border-top:1px solid #2c2926}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+  @media (max-width:860px){
+    nav.top ul{display:none}
+    .hero{padding:40px 0}
+    .hero .wrap,.tl{grid-template-columns:1fr;gap:32px}
+    .photo{order:-1}
+    .photo img{aspect-ratio:16/10;object-position:20% 40%}
+    .projects,.life{grid-template-columns:1fr}
+    .proj.feature{grid-column:auto}
+    .principles{grid-template-columns:1fr}
+    .pr,.pr:nth-child(even){padding:22px 0;border-right:none}
+    section{padding:52px 0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* imprimir: sale como CV de una hoja y media */
+  @media print{
+    body{background:#fff;font-size:11pt}
+    .draft,nav.top,.cta,.photo figcaption,.contact .btn{display:none}
+    section{padding:18pt 0;break-inside:avoid}
+    .proj.feature,.contact,footer{background:#fff;color:var(--ink)}
+    .proj.feature p,.proj.feature .kind,.contact p{color:var(--ink-2)}
+    .proj.feature li{color:var(--ink);border-color:var(--line)}
+    .hero{padding:0 0 12pt}
+    .photo img{aspect-ratio:1;max-width:5cm}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Secciones">
+  <div class="wrap">
+    <a class="logo" href="#inicio">Santi<span>.</span></a>
+    <ul>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#como-trabajo">Cómo trabajo</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <p class="status mono"><i aria-hidden="true"></i>Hoy en Popit · Buenos Aires</p>
+      <h1>Santiago<br>Santilli<span class="g">.</span></h1>
+      <p class="role">Comunicador digital que hace apps con IA.</p>
+      <p class="lead">No vengo de la programación, vengo de la comunicación. Por eso armo herramientas pensando primero en quién las va a usar, y no las doy por terminadas hasta que otra persona las usa sola.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver lo que armé</a>
+        <a class="btn ghost" href="#contacto">Escribime</a>
+      </div>
+    </div>
+    <figure class="photo">
+      <img src="santi-tronador.jpg" alt="Santiago sentado sobre rocas, sonriendo, con el cerro Tronador nevado de fondo">
+      <figcaption class="mono">Cerro Tronador</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="sec-head"><span class="n mono">01</span><h2>Lo que armé</h2></div>
+    <div class="projects">
+
+      <article class="proj feature">
+        <span class="kind mono">App de escritorio · 2026</span>
+        <h3>Retablo: una mesa para armar videos animados</h3>
+        <p>Le das un guion de texto y te devuelve el video terminado, con voz, personajes en papel recortado y subtítulos, en castellano y en inglés. Lo empaqueté con un instalador para Windows para que una compañera de proyecto lo usara sola, sin mí al lado.</p>
+        <p class="lesson">Lo que aprendí: una app no está terminada cuando anda en tu compu. Está terminada cuando la usa otro sin llamarte.</p>
+        <ul><li>Python</li><li>IA generativa</li><li>Texto a voz</li><li>Instalador Windows</li></ul>
+      </article>
+
+      <article class="proj">
+        <span class="kind mono">Contenido automatizado · 2026</span>
+        <h3>Fábrica de videos cortos</h3>
+        <p>El motor que está debajo de Retablo. Probé guiones, ritmos y voces gratis hasta elegir una voz por idioma.</p>
+        <ul><li>Herramientas gratis</li><li>Bilingüe</li><li>9:16</li></ul>
+      </article>
+
+      <article class="proj">
+        <span class="kind mono">En Popit · desde 2026</span>
+        <h3>Apps y automatizaciones para clientes de la agencia</h3>
+        <p>Armo apps, automatizaciones y contenido para las marcas con las que trabaja la agencia.</p>
+        <ul><li>Trabajo en equipo</li><li>Clientes reales</li></ul>
+      </article>
+
+      <article class="proj">
+        <span class="kind mono">Desarrollo web · 2021</span>
+        <h3>Mi primer CV en código</h3>
+        <p>Lo hice a mano en HTML y CSS cuando terminé el curso de Desarrollo Web. Esta página es su versión 2.</p>
+        <ul><li>HTML</li><li>CSS</li></ul>
+      </article>
+
+      <article class="proj">
+        <span class="kind mono">Video · 2026</span>
+        <h3>Cortos animados hechos con Retablo</h3>
+        <p>Videos en papel recortado hechos de punta a punta con mi propia herramienta: guion, storyboard, voz, personajes y montaje.</p>
+        <ul><li>Guion</li><li>Storyboard</li><li>Animación</li></ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="como-trabajo">
+  <div class="wrap">
+    <div class="sec-head"><span class="n mono">02</span><h2>Cómo trabajo</h2></div>
+    <div class="principles">
+      <div class="pr"><span class="n mono">01</span><div><h3>Primero copio a los que saben</h3><p>Antes de inventar un método, miro cómo usa la herramienta la gente que la conoce bien.</p></div></div>
+      <div class="pr"><span class="n mono">02</span><div><h3>El concepto antes que el formato</h3><p>Entiendo qué problema resuelve algo antes de copiar cómo se ve.</p></div></div>
+      <div class="pr"><span class="n mono">03</span><div><h3>Gratis primero, pago después</h3><p>Pruebo con herramientas gratis y pago solo lo que ya demostró que funciona.</p></div></div>
+      <div class="pr"><span class="n mono">04</span><div><h3>Terminado es cuando lo usa otro</h3><p>Instalador, guía y prueba con alguien que no sea yo. Si me tienen que llamar, no estaba terminado.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria">
+  <div class="wrap">
+    <div class="sec-head"><span class="n mono">03</span><h2>Trayectoria</h2></div>
+    <div class="tl">
+      <div>
+        <h3 class="mono">Trabajo</h3>
+        <div class="item"><span class="when mono">Enero 2026 a hoy</span><b>Popit, agencia de marketing digital</b><span>Apps, automatizaciones y contenido para clientes.</span></div>
+        <div class="item"><span class="when mono">Antes</span><b>Atención al cliente</b><span>Feria del Inmigrante de Berisso, PineapplePhone y Hamburguesería La Ribera. Ahí aprendí a escuchar qué necesita la gente, que es lo mismo que hago hoy con las apps.</span></div>
+      </div>
+      <div>
+        <h3 class="mono">Formación</h3>
+        <div class="item"><span class="when mono">Cursada, sin terminar</span><b>Tecnicatura en Comunicación Digital</b><span>Facultad de Periodismo y Comunicación Social, UNLP</span></div>
+        <div class="item"><span class="when mono">2021</span><b>Desarrollo Web</b><span>Coderhouse, 38 horas en 9 semanas, con certificado.</span></div>
+        <div class="item"><span class="when mono">Curso</span><b>JavaScript</b><span>Coderhouse</span></div>
+        <h3 class="mono" style="margin-top:28px">Herramientas</h3>
+        <div class="skills">
+          <span>Claude y Claude Code</span><span>Python</span><span>HTML y CSS</span><span>JavaScript</span><span>Photoshop</span><span>Premiere</span><span>Redes sociales</span><span>Castellano nativo</span><span>Inglés avanzado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="n mono">04</span><h2>Fuera del laburo</h2></div>
+    <div class="life">
+      <div><b>Montaña</b><span>Trekking. La foto de arriba es en el Tronador.</span></div>
+      <div><b>Huerta</b><span>Lo más lento que hago, y a propósito.</span></div>
+      <div><b>Videojuegos y ciencia ficción</b><span>De ahí salen la mitad de mis ideas.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Tenés algo para armar<span class="g">?</span></h2>
+    <p>Si necesitás una herramienta interna, una app chica o automatizar algo que hoy se hace a mano, escribime y lo charlamos.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:santiago.andres.santilli@gmail.com">Mandame un mail</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/santiago-santilli-868a6b220/" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/SaturnoBot">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Santiago Santilli · 2026</span>
+    <span>Hecha a mano con ayuda de IA. Se imprime como CV.</span>
+  </div>
+</footer>
+
+</body>
+</html>
